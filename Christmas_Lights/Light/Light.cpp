@@ -9,17 +9,23 @@ void Light::toggle() { this->on = !(this->on); }
 void Light::turnOn() { this->on = true; }
 void Light::turnOff() { this->on = false; }
 
-void Light::action(int i) {
-  if (i == 0)
+void Light::action(LightAction action) {
+  switch (action) {
+  case LightAction::Toggle:
     toggle();
-  else if (i == -1)
+    break;
+  case LightAction::TurnOff:
     turnOff();
-  else if (i == 1)
+    break;
+  case LightAction::TurnOn:
     turnOn();
+    break;
+  }
 }
-int Light::getOn() { return this->on; }
 
-void Light::state() {
+int Light::getOn() const { return this->on; }
+
+void Light::state() const {
   if (on) {
 
     logger.log("Lumière allumée");

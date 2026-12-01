@@ -4,28 +4,35 @@
 #include "../Case/Case.hpp"
 #include "../Coordinate/Coordinate.hpp"
 #include "../Light/Light.hpp"
+#include <cstddef>
+#include <functional>
+#include <memory>
 #include <utility>
 #include <vector>
-class Logger;
 
 class Grid {
 public:
-  enum class LightKind { Normal, Brightness };
+  using LightFactory = std::function<std::unique_ptr<Light>()>;
 
-  Grid(int, int, LightKind lightKind = LightKind::Normal);
-  Grid(int, LightKind lightKind = LightKind::Normal);
-  virtual ~Grid() {};
-  Grid(Logger &);
+  Grid(
+      int height, int width,
+      LightFactory lightFactory = [] { return std::make_unique<Light>(); });
+  Grid(
+      int square,
+      LightFactory lightFactory = [] { return std::make_unique<Light>(); });
+  ~Grid() = default;
 
-  std::vector<Case> container;
-  std::pair<int, int> sizeDimension();
-  int countOn();
-  void action(Coordinate, Coordinate, int);
-  int countBrightness();
+  std::pair<int, int> sizeDimension() const;
+  int countOn() const;
+  int lightValueAt(const Coordinate &coordinate) const;
+  void action(const Coordinate &begin, const Coordinate &end,
+              LightAction action);
 
 private:
-  Logger &logger;
+  std::vector<Case> container;
   std::pair<int, int> dimension;
+
+  std::size_t indexOf(const Coordinate &coordinate) const;
 };
 
 #endif

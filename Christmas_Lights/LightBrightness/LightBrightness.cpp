@@ -1,19 +1,16 @@
 
 #include "LightBrightness.hpp"
 
-// LightBrightness();
-// virtual ~LightBrightness() {};
-// LightBrightness(Logger &);
-LightBrightness::LightBrightness() : Light(), brigthness(0) {}
+LightBrightness::LightBrightness() : Light(), brightness(0) {}
 
 LightBrightness::LightBrightness(Logger &logger_)
-    : Light(logger_), brigthness(0) {}
+    : Light(logger_), brightness(0) {}
 
-void LightBrightness::toggle() { this->brigthness += 2; }
-void LightBrightness::turnOn() { this->brigthness += 1; }
+void LightBrightness::toggle() { this->brightness += 2; }
+void LightBrightness::turnOn() { this->brightness += 1; }
 void LightBrightness::turnOff() {
-  if (brigthness > 0)
-    this->brigthness -= 1;
+  if (brightness > 0)
+    this->brightness -= 1;
 }
 
-int LightBrightness::getOn() { return this->brigthness; }
+int LightBrightness::getOn() const { return this->brightness; }

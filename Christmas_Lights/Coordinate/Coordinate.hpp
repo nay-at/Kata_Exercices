@@ -1,13 +1,10 @@
 #ifndef COORDINATE_INCLUDED
 #define COORDINATE_INCLUDED
 
-class Logger;
-
 class Coordinate {
 public:
   Coordinate();
   Coordinate(int, int);
-  virtual ~Coordinate() {};
 
   int getX() const;
   int getY() const;
@@ -19,8 +16,8 @@ public:
   bool operator!=(const Coordinate &rhs) const { return !(*this == rhs); }
 
 private:
-  Logger &logger;
-  int x, y;
+  int x = 0;
+  int y = 0;
 };
 
 #endif

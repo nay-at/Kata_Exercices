@@ -1,15 +1,15 @@
 #include "Case.hpp"
-#include "../_Logger/disk_logger.hpp"
+#include <memory>
 
-Case::Case()
-    : logger(DiskLogger::getInstance()), coord(new Coordinate()),
-      light(new Light) {}
+Case::Case() : Case(Coordinate()) {}
 
-Case::Case(Coordinate *coord)
-    : logger(DiskLogger::getInstance()), coord(coord), light(new Light) {}
+Case::Case(Coordinate coordinate)
+    : coordinate(std::move(coordinate)), light(std::make_unique<Light>()) {}
 
-Case::Case(Coordinate *coord, Light *light)
-    : logger(DiskLogger::getInstance()), coord(coord), light(light) {}
+Case::Case(Coordinate coordinate, std::unique_ptr<Light> light)
+    : coordinate(std::move(coordinate)), light(std::move(light)) {}
 
-Coordinate &Case::getCoordinate() const { return *this->coord; }
-Light &Case::getLight() const { return *this->light; }
+Coordinate &Case::getCoordinate() { return coordinate; }
+const Coordinate &Case::getCoordinate() const { return coordinate; }
+Light &Case::getLight() { return *light; }
+const Light &Case::getLight() const { return *light; }

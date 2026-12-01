@@ -3,17 +3,19 @@
 
 class Logger;
 
+enum class LightAction { Toggle, TurnOff, TurnOn };
+
 class Light {
 public:
   Light();
-  virtual ~Light() {};
+  virtual ~Light() = default;
 
   virtual void toggle();
   virtual void turnOn();
   virtual void turnOff();
-  virtual int getOn();
-  void action(int);
-  void state();
+  virtual int getOn() const;
+  void action(LightAction action);
+  void state() const;
 
   Light(Logger &);
 

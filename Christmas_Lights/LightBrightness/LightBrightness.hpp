@@ -9,16 +9,16 @@ class Logger;
 class LightBrightness : public Light {
 public:
   LightBrightness();
-  virtual ~LightBrightness() {};
+  ~LightBrightness() override = default;
   LightBrightness(Logger &);
 
   void toggle() override;
   void turnOn() override;
   void turnOff() override;
-  int getOn() override;
+  int getOn() const override;
 
 private:
-  int brigthness;
+  int brightness;
 };
 
 #endif
